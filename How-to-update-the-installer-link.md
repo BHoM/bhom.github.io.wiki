@@ -66,3 +66,21 @@ permalink: /installer/
 
 To update the link to the installer, replace the value of `window.location` with 
 `window.location = "https://bhom.xyz/assets/installers/{NAME_OF_THE_UPLOADED_INSTALLER_FILE}.exe";`
+
+### Update the text
+There are two places where the version of the installer is explicitly written, they require update, e.g. 2.3.β.0 to 2.4.β.0.
+In the `_includes/why.html` file, search for `<span class="fas fa-arrow-down x2">` (you can CTRL + F in most browsers), you'll find two occurrences. This is how they look like at the time of writing:
+
+1. Desktop version  
+```html
+<div class="col right">
+<a class="button-link noborder" href="{{ "installer" | relative_url }}"><span class="fas fa-arrow-down x2"></span><span class="new">New!</span> 2.3.β.0 installer</a></button>
+</div>
+```
+
+2. Mobile version  
+```html
+<div class="col s-and-lower left">
+<a class=" button-link noborder" href="{{ "installer" | relative_url }}"><span class="fas fa-arrow-down x2"></span><span class="new">New 2.3.β.0 installer!</span></a>
+</div>
+```
